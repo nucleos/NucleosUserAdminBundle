@@ -135,6 +135,7 @@ final class LoginActionTest extends TestCase
         $request->setSession($session);
 
         $this->router
+            ->expects(self::any())
             ->method('generate')
             ->with('sonata_admin_dashboard')
             ->willReturn('/foo')
@@ -165,6 +166,7 @@ final class LoginActionTest extends TestCase
         ;
 
         $this->router
+            ->expects(self::any())
             ->method('generate')
             ->with('sonata_admin_dashboard')
             ->willReturn('/foo')
@@ -276,18 +278,21 @@ final class LoginActionTest extends TestCase
         ;
 
         $this->csrfTokenManager
+            ->expects(self::any())
             ->method('getToken')
             ->with('authenticate')
             ->willReturn($csrfToken)
         ;
 
         $this->templateRegistry
+            ->expects(self::any())
             ->method('getTemplate')
             ->with('layout')
             ->willReturn('base.html.twig')
         ;
 
         $this->templating
+            ->expects(self::any())
             ->method('render')
             ->with('@NucleosUserAdmin/Admin/Security/login.html.twig', [
                 'admin_pool'    => $this->pool,

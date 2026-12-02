@@ -86,6 +86,7 @@ final class CheckEmailActionTest extends TestCase
         ;
 
         $this->templateRegistry
+            ->expects(self::any())
             ->method('getTemplate')
             ->with('layout')
             ->willReturn('base.html.twig')

@@ -75,6 +75,7 @@ final class RequestActionTest extends TestCase
         ;
 
         $this->router
+            ->expects(self::any())
             ->method('generate')
             ->with('sonata_admin_dashboard')
             ->willReturn('/foo')
@@ -100,6 +101,7 @@ final class RequestActionTest extends TestCase
         ;
 
         $this->templateRegistry
+            ->expects(self::any())
             ->method('getTemplate')
             ->with('layout')
             ->willReturn('base.html.twig')
@@ -131,6 +133,7 @@ final class RequestActionTest extends TestCase
         ;
 
         $this->router
+            ->expects(self::any())
             ->method('generate')
             ->with('nucleos_user_admin_resetting_send_email')
             ->willReturn('/foo')
@@ -144,12 +147,6 @@ final class RequestActionTest extends TestCase
                 'form'          => $view,
             ])
             ->willReturn('template content')
-        ;
-
-        $this->templateRegistry
-            ->method('getTemplate')
-            ->with('layout')
-            ->willReturn('base.html.twig')
         ;
 
         $action = $this->getAction();

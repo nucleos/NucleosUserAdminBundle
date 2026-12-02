@@ -116,6 +116,7 @@ final class ResetActionTest extends TestCase
         ;
 
         $this->router
+            ->expects(self::any())
             ->method('generate')
             ->with('sonata_admin_dashboard')
             ->willReturn('/foo')
@@ -136,6 +137,7 @@ final class ResetActionTest extends TestCase
         $request = new Request();
 
         $this->userManager
+            ->expects(self::any())
             ->method('findUserByConfirmationToken')
             ->with('token')
             ->willReturn(null)
@@ -156,12 +158,14 @@ final class ResetActionTest extends TestCase
         ;
 
         $this->userManager
+            ->expects(self::any())
             ->method('findUserByConfirmationToken')
             ->with('token')
             ->willReturn($user)
         ;
 
         $this->router
+            ->expects(self::any())
             ->method('generate')
             ->with('nucleos_user_admin_resetting_request')
             ->willReturn('/foo')
@@ -204,6 +208,7 @@ final class ResetActionTest extends TestCase
         ;
 
         $this->userManager
+            ->expects(self::any())
             ->method('findUserByConfirmationToken')
             ->with('user-token')
             ->willReturn($user)
@@ -215,12 +220,14 @@ final class ResetActionTest extends TestCase
         ;
 
         $this->router
+            ->expects(self::any())
             ->method('generate')
             ->with('nucleos_user_admin_security_check')
             ->willReturn('/check')
         ;
 
         $this->templating
+            ->expects(self::any())
             ->method('render')
             ->with('@NucleosUserAdmin/Admin/Security/Resetting/reset.html.twig', [
                 'token'         => 'user-token',
@@ -232,6 +239,7 @@ final class ResetActionTest extends TestCase
         ;
 
         $this->templateRegistry
+            ->expects(self::any())
             ->method('getTemplate')
             ->with('layout')
             ->willReturn('base.html.twig')
@@ -302,6 +310,7 @@ final class ResetActionTest extends TestCase
         ;
 
         $this->userManager
+            ->expects(self::any())
             ->method('findUserByConfirmationToken')
             ->with('token')
             ->willReturn($user)
