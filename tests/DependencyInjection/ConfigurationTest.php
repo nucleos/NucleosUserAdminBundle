@@ -31,8 +31,7 @@ final class ConfigurationTest extends TestCase
     {
         $this->assertProcessedConfigurationEquals(
             [
-                [
-                ],
+                [],
             ],
             [
                 'security_acl'         => false,
