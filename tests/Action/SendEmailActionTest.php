@@ -79,12 +79,14 @@ final class SendEmailActionTest extends TestCase
         $request = new Request([], ['username' => 'bar']);
 
         $this->userProvider
+            ->expects(self::any())
             ->method('loadUserByIdentifier')
             ->with('bar')
             ->willThrowException(new UserNotFoundException())
         ;
 
         $this->urlGenerator
+            ->expects(self::any())
             ->method('generate')
             ->with('nucleos_user_admin_resetting_check_email', ['username' => 'bar'])
             ->willReturn('/check-email')
@@ -108,6 +110,7 @@ final class SendEmailActionTest extends TestCase
         ;
 
         $this->userProvider
+            ->expects(self::any())
             ->method('loadUserByIdentifier')
             ->with('bar')
             ->willReturn($user)
@@ -118,6 +121,7 @@ final class SendEmailActionTest extends TestCase
         ;
 
         $this->urlGenerator
+            ->expects(self::any())
             ->method('generate')
             ->with('nucleos_user_admin_resetting_check_email')
             ->willReturn('/foo')
@@ -145,6 +149,7 @@ final class SendEmailActionTest extends TestCase
         ;
 
         $this->userProvider
+            ->expects(self::any())
             ->method('loadUserByIdentifier')
             ->with('bar')
             ->willReturn($user)
@@ -155,6 +160,7 @@ final class SendEmailActionTest extends TestCase
         ;
 
         $this->urlGenerator
+            ->expects(self::any())
             ->method('generate')
             ->with('nucleos_user_admin_resetting_request')
             ->willReturn('/foo')
@@ -207,6 +213,7 @@ final class SendEmailActionTest extends TestCase
         ;
 
         $this->userProvider
+            ->expects(self::any())
             ->method('loadUserByIdentifier')
             ->with('bar')
             ->willReturn($user)
@@ -222,6 +229,7 @@ final class SendEmailActionTest extends TestCase
         ;
 
         $this->urlGenerator
+            ->expects(self::any())
             ->method('generate')
             ->with('nucleos_user_admin_resetting_check_email', ['username' => 'bar'])
             ->willReturn('/check-email')
